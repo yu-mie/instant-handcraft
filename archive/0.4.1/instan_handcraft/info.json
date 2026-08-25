@@ -1,0 +1,11 @@
+{
+  "name": "instant_handcraft",
+  "version": "0.4.1",
+  "title": "即时手搓",
+  "author": "yumie",
+  "factorio_version": "2.1",
+  "description": "可以手工制作的配方会立即扣除物品并直接制作完成。",
+  "dependencies": [
+    "base >= 2.1"
+  ]
+}
