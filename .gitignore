@@ -1,0 +1,7 @@
+# 打包产物（作为 GitHub Release 附件上传，不入库）
+*.zip
+
+# 系统/编辑器杂项
+Thumbs.db
+.DS_Store
+*.tmp
