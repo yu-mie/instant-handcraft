@@ -281,11 +281,22 @@ npx --yes luaparse --quiet --file .\stable\instan_handcraft\control.lua
 npx --yes luaparse --quiet --file .\experimental\instan_handcraft\control.lua
 ```
 
-打包命令示例：
+打包命令示例（**不要用 Windows PowerShell 5.1 的 `Compress-Archive`**：它会把 zip 内的路径写成反斜杠 `\`，Mod 门户上传会报 500，Linux/macOS 也无法加载）：
 
 ```powershell
-Compress-Archive -Path .\stable\instan_handcraft -DestinationPath .\instant_handcraft_0.6.0.zip -Force
-Compress-Archive -Path .\experimental\instan_handcraft -DestinationPath .\instant_handcraft_0.6.1.zip -Force
+# 用 Windows 自带的 bsdtar（Windows 10/11）：条目使用标准正斜杠
+tar.exe -a -c -f .\instant_handcraft_0.6.0.zip -C .\stable instan_handcraft
+tar.exe -a -c -f .\instant_handcraft_0.6.1.zip -C .\experimental instan_handcraft
+```
+
+打包后自检条目分隔符（必须全部是 `/`，不能有 `\`）：
+
+```powershell
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$z = [System.IO.Compression.ZipFile]::OpenRead((Join-Path (Get-Location) 'instant_handcraft_0.6.0.zip'))
+$bad = @($z.Entries | Where-Object { $_.FullName -like '*\*' })
+$z.Dispose()
+if ($bad.Count -eq 0) { 'OK: 所有条目均使用 /' } else { "错误: $($bad.Count) 个条目使用了反斜杠" }
 ```
 
 提交与发布：
@@ -306,6 +317,7 @@ Compress-Archive -Path .\experimental\instan_handcraft -DestinationPath .\instan
 6. 不要把正式版的依赖下限写成测试版的 `base >= 2.1.28`，也不要把测试版写成 `base >= 2.1.25`。
 7. 不要忘记同步更新 `changelog.txt` 和发布 zip。
 8. 不要把发布通道目录改回按 Factorio 版本号命名（如 `2.0/`、`2.1/`）。
+9. 不要用 Windows PowerShell 5.1 的 `Compress-Archive` 打包；它会生成反斜杠路径，上传 Mod 门户会报 500。打包后务必做上面的分隔符自检。
 
 ## 后续 AI 修改提示词建议
 
