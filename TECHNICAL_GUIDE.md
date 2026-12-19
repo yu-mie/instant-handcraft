@@ -80,6 +80,7 @@ instant_handcraft/
 - 每个版本提交一次 commit 并打 tag（`v0.6.0`、`v0.6.1`……，tag 名与 `info.json` 的 `version` 一致，前缀 `v`）。
 - zip 发布包不入库（`.gitignore` 忽略 `*.zip`），作为对应 tag 的 GitHub Release 附件上传，文件名 `instant_handcraft_<version>.zip`。
 - 正式版 Release 不勾选 prerelease；测试版 Release 勾选 prerelease（预发布）。
+- 已归档的历史版本（0.1.0 ~ 0.5.1）也各自保留对应 tag 的 Release，并附上 `instant_handcraft_<version>.zip`（由 `archive/<version>/` 源码打包）。
 - 当前版本的源码直接放在 `stable/instan_handcraft/` 与 `experimental/instan_handcraft/`，迭代时原地更新；更早版本由 `archive/` 与 git 历史保留。
 
 ## 配方分类 API（历史差异）

@@ -15,6 +15,20 @@ Factorio 模组：在角色背包的手工制作界面点击配方后，立即�
 - 测试版对应 Factorio 测试分支 2.1.28 及以上版本，依赖要求 `base >= 2.1.28`。
 - 更早的版本保存在 `archive/`：0.1.0 ~ 0.5.0 是 Factorio 2.0 适配版，0.5.1 是旧的 Factorio 2.1 版本；git 历史中都有对应的 tag（如 `v0.5.1`）。
 
+### 历史版本发布包
+
+归档版本同样提供打包好的 zip（在各版本 tag 的 GitHub Release 中）：
+
+| 模组版本 | Factorio 版本 | 发布包 |
+| --- | --- | --- |
+| 0.5.1 | 2.1 | [instant_handcraft_0.5.1.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.5.1/instant_handcraft_0.5.1.zip) |
+| 0.5.0 | 2.0 | [instant_handcraft_0.5.0.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.5.0/instant_handcraft_0.5.0.zip) |
+| 0.4.1 | 2.1 | [instant_handcraft_0.4.1.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.4.1/instant_handcraft_0.4.1.zip) |
+| 0.4.0 | 2.0 | [instant_handcraft_0.4.0.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.4.0/instant_handcraft_0.4.0.zip) |
+| 0.3.0 | 2.0 | [instant_handcraft_0.3.0.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.3.0/instant_handcraft_0.3.0.zip) |
+| 0.2.0 | 2.0 | [instant_handcraft_0.2.0.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.2.0/instant_handcraft_0.2.0.zip) |
+| 0.1.0 | 2.0 | [instant_handcraft_0.1.0.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.1.0/instant_handcraft_0.1.0.zip) |
+
 ## 安装
 
 1. 在 [Releases](https://github.com/yu-mie/instant-handcraft/releases) 中下载与你的 Factorio 版本对应的 zip：
