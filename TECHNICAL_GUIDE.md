@@ -10,32 +10,35 @@ Instant Handcraft 的目标是让玩家在角色背包的原版手工制作界�
 
 ## 版本约定
 
-本项目使用成对版本维护 Factorio 2.0 和 Factorio 2.1：
+本项目按发布通道成对维护：`0.X.0` 是正式版（stable），`0.X.1` 是对应的测试版（experimental）。
 
-1. `0.X.0` 是 Factorio 2.0 版本的模组。
-2. `0.X.1` 是 Factorio 2.1 版本的模组。
-3. 同一个 `X` 下，`.0` 和 `.1` 应尽量保持功能一致，只允许 Factorio API 兼容层、依赖范围、版本号和 changelog 存在必要差异。
-4. 例如 `0.5.0` 是 Factorio 2.0 版本，`0.5.1` 是对应的 Factorio 2.1 版本。
+1. `0.X.0` 是 Factorio 正式版（stable 通道）的模组版本。
+2. `0.X.1` 是 Factorio 测试版（experimental 通道）的模组版本。
+3. 同一个 `X` 下，`.0` 和 `.1` 功能保持一致，只允许版本号、`dependencies` 依赖范围和 `changelog.txt` 存在差异。
+4. 当前对应关系：正式版 Factorio 2.1.25 / 模组 0.6.0；测试版 Factorio 2.1.28+ / 模组 0.6.1。
+5. 目录名使用发布通道（`stable/`、`experimental/`），不要再用 Factorio 版本号（如 2.0、2.1）命名目录。
 
 对应的 `info.json` 规则：
 
 ```json
-// 0.X.0
+// 0.X.0（正式版）
 {
   "version": "0.X.0",
-  "factorio_version": "2.0",
-  "dependencies": ["base < 2.1"]
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.25"]
 }
 ```
 
 ```json
-// 0.X.1
+// 0.X.1（测试版）
 {
   "version": "0.X.1",
   "factorio_version": "2.1",
-  "dependencies": ["base >= 2.1"]
+  "dependencies": ["base >= 2.1.28"]
 }
 ```
+
+说明：Factorio 2.0 系列（`base < 2.1`、`LuaRecipe.category` API）已停止维护，最后版本为 0.5.0，归档在 `archive/0.5.0/`。
 
 ## 当前目录结构
 
@@ -43,8 +46,8 @@ Instant Handcraft 的目标是让玩家在角色背包的原版手工制作界�
 
 ```text
 instant_handcraft/
-├─ 2.0/
-│  └─ instan_handcraft/        # Factorio 2.0 当前版本源码（当前 0.5.0）
+├─ stable/
+│  └─ instan_handcraft/        # 正式版源码（当前 0.6.0，对应 Factorio 2.1.25）
 │     ├─ control.lua
 │     ├─ info.json
 │     ├─ changelog.txt
@@ -53,14 +56,16 @@ instant_handcraft/
 │     └─ locale/
 │        ├─ en/locale.cfg
 │        └─ zh-CN/locale.cfg
-├─ 2.1/
-│  └─ instan_handcraft/        # Factorio 2.1 当前版本源码（当前 0.5.1，结构同上）
-├─ archive/                    # 历史版本源码
+├─ experimental/
+│  └─ instan_handcraft/        # 测试版源码（当前 0.6.1，对应 Factorio 2.1.28+，结构同上）
+├─ archive/                    # 历史版本源码（0.1.0 ~ 0.5.1）
 │  ├─ 0.1.0/instant_handcraft/
 │  ├─ 0.2.0/instan_handcraft/
 │  ├─ 0.3.0/instan_handcraft/
 │  ├─ 0.4.0/instan_handcraft/
-│  └─ 0.4.1/instan_handcraft/
+│  ├─ 0.4.1/instan_handcraft/
+│  ├─ 0.5.0/instan_handcraft/  # 最后的 Factorio 2.0 适配版本
+│  └─ 0.5.1/instan_handcraft/  # 旧的 Factorio 2.1 版本
 ├─ MOD_INFO.md
 ├─ TECHNICAL_GUIDE.md
 ├─ README.md
@@ -72,22 +77,14 @@ instant_handcraft/
 ## GitHub 发布约定
 
 - 远程仓库：`https://github.com/yu-mie/instant-handcraft`，默认分支 `main`。
-- 每个版本提交一次 commit 并打 tag（`v0.5.0`、`v0.5.1`……，tag 名与 `info.json` 的 `version` 一致，前缀 `v`）。
+- 每个版本提交一次 commit 并打 tag（`v0.6.0`、`v0.6.1`……，tag 名与 `info.json` 的 `version` 一致，前缀 `v`）。
 - zip 发布包不入库（`.gitignore` 忽略 `*.zip`），作为对应 tag 的 GitHub Release 附件上传，文件名 `instant_handcraft_<version>.zip`。
-- 当前版本的源码直接放在 `2.0/instan_handcraft/` 与 `2.1/instan_handcraft/`，迭代时原地更新；更早版本由 `archive/` 与 git 历史保留。
+- 正式版 Release 不勾选 prerelease；测试版 Release 勾选 prerelease（预发布）。
+- 当前版本的源码直接放在 `stable/instan_handcraft/` 与 `experimental/instan_handcraft/`，迭代时原地更新；更早版本由 `archive/` 与 git 历史保留。
 
-## 2.0 与 2.1 API 差异
+## 配方分类 API（历史差异）
 
-当前已知主要差异在“角色是否支持该配方分类”的判断。
-
-Factorio 2.0 版本使用 `LuaRecipe.category`：
-
-```lua
-local categories = character.prototype.crafting_categories
-return categories[recipe.category] == true
-```
-
-Factorio 2.1 版本使用 `LuaRecipe.has_category(category)`：
+当前两个通道都面向 Factorio 2.1，统一使用 `LuaRecipe.has_category(category)`：
 
 ```lua
 for category, enabled in pairs(categories) do
@@ -104,7 +101,7 @@ end
 return false
 ```
 
-维护时不要把 2.1 的 `has_category` 改回 2.0 的 `recipe.category`，也不要把 2.0 版本强行改成只依赖 2.1 API。
+历史：Factorio 2.0 使用 `LuaRecipe.category`（`categories[recipe.category] == true`）。Factorio 2.1.7 移除了 `LuaRecipe::category`，改用 `LuaRecipe::categories` / `has_category(category)`。已归档的 0.5.0 是最后的 2.0 版本，不要把它改成当前 API；也不要把当前的 `has_category` 改回 `recipe.category`。
 
 ## 核心事件
 
@@ -258,42 +255,43 @@ storage.instant_handcraft_completed_item_alert_states[player.index] = true
 
 ## 维护流程建议
 
-修改 2.0 版本功能时：
+修改正式版（对应 Factorio 正式分支，当前 2.1.25）时：
 
-1. 先修改 `2.0/instan_handcraft/`。
+1. 先修改 `stable/instan_handcraft/`。
 2. 更新 `info.json` 中版本号为 `0.X.0`。
 3. 更新 `changelog.txt`。
-4. 保持 `factorio_version` 为 `2.0`。
-5. 保持依赖为 `base < 2.1`。
+4. 保持 `factorio_version` 为 `2.1`。
+5. 保持依赖为 `base >= 2.1.25`。
 
-创建对应 2.1 版本时：
+同步测试版（对应 Factorio 测试分支，当前 2.1.28+）时：
 
-1. 以 `2.0/instan_handcraft/` 为基准同步到 `2.1/instan_handcraft/`，只在必要处保留 API 差异。
+1. 以 `stable/instan_handcraft/` 为基准同步到 `experimental/instan_handcraft/`。
 2. 更新 `info.json` 中版本号为 `0.X.1`。
-3. 更新 `factorio_version` 为 `2.1`。
-4. 更新依赖为 `base >= 2.1`。
-5. 把 2.0 API 差异替换为 2.1 API，当前主要是 `recipe.has_category(category)`。
-6. 更新 `changelog.txt`。
+3. 保持 `factorio_version` 为 `2.1`。
+4. 更新依赖为 `base >= 2.1.28`。
+5. 更新 `changelog.txt`。
+
+说明：只有当测试分支引入了新的 Factorio API 或行为变化时，才需要在两个通道的 `control.lua` 中保留差异；否则两边代码保持一致。
 
 语法检查命令示例：
 
 ```powershell
-npx --yes luaparse --quiet --file .\2.0\instan_handcraft\control.lua
-npx --yes luaparse --quiet --file .\2.1\instan_handcraft\control.lua
+npx --yes luaparse --quiet --file .\stable\instan_handcraft\control.lua
+npx --yes luaparse --quiet --file .\experimental\instan_handcraft\control.lua
 ```
 
 打包命令示例：
 
 ```powershell
-Compress-Archive -Path .\2.0\instan_handcraft -DestinationPath .\instant_handcraft_0.5.0.zip -Force
-Compress-Archive -Path .\2.1\instan_handcraft -DestinationPath .\instant_handcraft_0.5.1.zip -Force
+Compress-Archive -Path .\stable\instan_handcraft -DestinationPath .\instant_handcraft_0.6.0.zip -Force
+Compress-Archive -Path .\experimental\instan_handcraft -DestinationPath .\instant_handcraft_0.6.1.zip -Force
 ```
 
 提交与发布：
 
-1. `git add` 变更并 commit，提交信息写明版本号（如 `Instant Handcraft 0.5.2`）。
-2. 打 tag：`git tag -a v0.5.2 -m "Instant Handcraft 0.5.2"`，推送：`git push && git push --tags`。
-3. 在 GitHub Releases 为对应 tag 上传 `instant_handcraft_<version>.zip` 附件（zip 不进仓库）。
+1. `git add` 变更并 commit，提交信息写明版本号（如 `Instant Handcraft 0.6.2`）。
+2. 打 tag：`git tag -a v0.6.2 -m "Instant Handcraft 0.6.2"`，推送：`git push && git push --tags`。
+3. 在 GitHub Releases 为对应 tag 上传 `instant_handcraft_<version>.zip` 附件（zip 不进仓库）；测试版勾选 prerelease。
 
 如果机器上没有 Factorio 可执行文件，至少应完成 Lua 语法解析、版本元数据检查和 zip 内容检查。
 
@@ -303,14 +301,15 @@ Compress-Archive -Path .\2.1\instan_handcraft -DestinationPath .\instant_handcra
 2. 不要对超出容量的大数量直接调用 `player.insert`，应先用 `player.can_insert` 判断可放入数量。
 3. 不要每 tick 主动扫描所有玩家和全部待领取物品。
 4. 不要在待领取队列未清空时重复触发自定义警报。
-5. 不要把 2.1 的 `recipe.has_category(category)` 误改为 2.0 的 `recipe.category`。
-6. 不要把 2.0 版本的依赖范围改成 `base >= 2.1`。
+5. 不要使用已被移除的 `LuaRecipe.category`；当前两个通道都使用 `recipe.has_category(category)`。
+6. 不要把正式版的依赖下限写成测试版的 `base >= 2.1.28`，也不要把测试版写成 `base >= 2.1.25`。
 7. 不要忘记同步更新 `changelog.txt` 和发布 zip。
+8. 不要把发布通道目录改回按 Factorio 版本号命名（如 `2.0/`、`2.1/`）。
 
 ## 后续 AI 修改提示词建议
 
 可以这样要求 AI：
 
 ```text
-先阅读 E:\factorio-mod\instant_handcraft\TECHNICAL_GUIDE.md，然后基于对应版本目录修改 Instant Handcraft。注意版本规则：0.X.0 是 Factorio 2.0，0.X.1 是 Factorio 2.1。同一 X 的两个版本功能要保持一致，差异只应来自 Factorio API 和依赖范围。
+先阅读 E:\factorio-mod\instant_handcraft\TECHNICAL_GUIDE.md，然后基于对应通道目录（stable/ 正式版 或 experimental/ 测试版）修改 Instant Handcraft。注意版本规则：0.X.0 是正式版（当前对应 Factorio 2.1.25），0.X.1 是测试版（当前对应 Factorio 2.1.28+）。同一 X 的两个版本功能要保持一致，差异只应来自版本号、依赖范围和 changelog。
 ```

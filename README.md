@@ -2,36 +2,42 @@
 
 Factorio 模组：在角色背包的手工制作界面点击配方后，立即消耗背包中的材料并完成制作，不再等待原版手工制作时间。
 
-## 版本对应
+## 发布通道与版本
 
-| 游戏版本 | 模组版本 | 源码目录 | 发布包 |
-| --- | --- | --- | --- |
-| Factorio 2.1 | 0.5.1 | [`2.1/instan_handcraft`](2.1/instan_handcraft) | [instant_handcraft_0.5.1.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.5.1/instant_handcraft_0.5.1.zip) |
-| Factorio 2.0 | 0.5.0 | [`2.0/instan_handcraft`](2.0/instan_handcraft) | [instant_handcraft_0.5.0.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.5.0/instant_handcraft_0.5.0.zip) |
+| 发布通道 | 对应 Factorio 版本 | 模组版本 | 源码目录 | 发布包 |
+| --- | --- | --- | --- | --- |
+| 正式版（stable） | 2.1.25 | 0.6.0 | [`stable/instan_handcraft`](stable/instan_handcraft) | [instant_handcraft_0.6.0.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.6.0/instant_handcraft_0.6.0.zip) |
+| 测试版（experimental） | 2.1.28 及以上 | 0.6.1 | [`experimental/instan_handcraft`](experimental/instan_handcraft) | [instant_handcraft_0.6.1.zip](https://github.com/yu-mie/instant-handcraft/releases/download/v0.6.1/instant_handcraft_0.6.1.zip) |
 
-版本规则：`0.X.0` 对应 Factorio 2.0，`0.X.1` 对应 Factorio 2.1；同一 `X` 下的两个版本功能保持一致，只允许 Factorio API 适配、依赖范围、版本号和 changelog 存在差异。更早的版本保存在 `archive/`，并在 git 历史中打了对应 tag（如 `v0.5.1`）。
+版本规则：`0.X.0` 是正式版（stable），`0.X.1` 是对应的测试版（experimental）。同一 `X` 下两个版本功能一致，只允许版本号、`dependencies` 依赖范围和 `changelog.txt` 存在差异。
+
+- 正式版对应 Factorio 正式版本 2.1.25，依赖要求 `base >= 2.1.25`。
+- 测试版对应 Factorio 测试分支 2.1.28 及以上版本，依赖要求 `base >= 2.1.28`。
+- 更早的版本保存在 `archive/`：0.1.0 ~ 0.5.0 是 Factorio 2.0 适配版，0.5.1 是旧的 Factorio 2.1 版本；git 历史中都有对应的 tag（如 `v0.5.1`）。
 
 ## 安装
 
-1. 在 [Releases](https://github.com/yu-mie/instant-handcraft/releases) 中下载与你的 Factorio 版本对应的 zip。
+1. 在 [Releases](https://github.com/yu-mie/instant-handcraft/releases) 中下载与你的 Factorio 版本对应的 zip：
+   - 游戏是正式版（2.1.25）：下载 `instant_handcraft_0.6.0.zip`（正式版）。
+   - 游戏是测试版（2.1.28 或更高）：下载 `instant_handcraft_0.6.1.zip`（测试版）。
 2. 将 zip 直接放入 Factorio 的 mods 目录（Windows 默认 `%APPDATA%\Factorio\mods`）。
 3. 启动游戏，在模组列表中启用 **即时手搓（Instant Handcraft）**。
 
 ## 仓库结构
 
 ```text
-2.0/instan_handcraft/        当前 Factorio 2.0 版本源码（0.5.0）
-2.1/instan_handcraft/        当前 Factorio 2.1 版本源码（0.5.1）
-archive/                     历史版本源码（0.1.0 ~ 0.4.1）
-MOD_INFO.md                  模组说明
-TECHNICAL_GUIDE.md           技术维护文档
+stable/instan_handcraft/        正式版源码（当前 0.6.0，对应 Factorio 2.1.25）
+experimental/instan_handcraft/  测试版源码（当前 0.6.1，对应 Factorio 2.1.28+）
+archive/                        历史版本源码（0.1.0 ~ 0.5.1）
+MOD_INFO.md                     模组说明
+TECHNICAL_GUIDE.md              技术维护文档
 ```
 
 > 模组内部目录名沿用已发布包中的 `instan_handcraft`（0.1.0 为 `instant_handcraft`），打包时保持一致。
 
 ## 更新流程
 
-修改 `2.0/` 或 `2.1/` 下对应源码 → 更新 `info.json` 版本号和 `changelog.txt` → 提交并打 tag（如 `v0.5.2`）→ 推送 → 在 Releases 上传新 zip。详见 [TECHNICAL_GUIDE.md](TECHNICAL_GUIDE.md)。
+修改对应通道目录 → 更新 `info.json` 版本号和 `changelog.txt` → 提交并打 tag（如 `v0.6.2`）→ 推送 → 在 Releases 上传新 zip。详见 [TECHNICAL_GUIDE.md](TECHNICAL_GUIDE.md)。
 
 ## 模组说明
 
@@ -85,4 +91,4 @@ TECHNICAL_GUIDE.md           技术维护文档
 
 ## 许可
 
-[MIT](2.1/instan_handcraft/LICENSE) © 2026 yumie
+[MIT](stable/instan_handcraft/LICENSE) © 2026 yumie
